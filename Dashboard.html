@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Marikina Library System — Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        background: linear-gradient(135deg, #1e1e1e 0%, #2d2d2d 100%);
+        font-family: 'Poppins', sans-serif;
+        margin: 0;
+        padding: 0;
+        color: #fff;
+    }
+
+    .header {
+        background: rgba(30, 30, 30, 0.95);
+        padding: 16px 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 2px solid #4da3ff;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .header h1 {
+        margin: 0;
+        color: #4da3ff;
+        font-size: 24px;
+    }
+
+    .user-info {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .badge {
+        background: #4da3ff;
+        padding: 4px 12px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+
+    .btn {
+        background-color: #4da3ff;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 8px 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.2s;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .btn:hover {
+        background-color: #2b83e0;
+    }
+
+    .btn-danger {
+        background-color: #e74c3c;
+    }
+
+    .btn-danger:hover {
+        background-color: #c0392b;
+    }
+
+    .btn-success {
+        background-color: #27ae60;
+    }
+
+    .btn-success:hover {
+        background-color: #229954;
+    }
+
+    .btn-secondary {
+        background-color: #95a5a6;
+    }
+
+    .btn-secondary:hover {
+        background-color: #7f8c8d;
+    }
+
+    .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 24px;
+    }
+
+    .nav-tabs {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 24px;
+        border-bottom: 2px solid #444;
+        padding-bottom: 8px;
+    }
+
+    .nav-tab {
+        padding: 10px 20px;
+        background: transparent;
+        border: none;
+        color: #aaa;
+        cursor: pointer;
+        font-weight: 600;
+        font-family: 'Poppins', sans-serif;
+        transition: 0.2s;
+        border-radius: 8px 8px 0 0;
+    }
+
+    .nav-tab:hover {
+        color: #4da3ff;
+        background: rgba(77, 163, 255, 0.1);
+    }
+
+    .nav-tab.active {
+        color: #4da3ff;
+        background: rgba(77, 163, 255, 0.2);
+        border-bottom: 3px solid #4da3ff;
+    }
+
+    .tab-content {
+        display: none;
+    }
+
+    .tab-content.active {
+        display: block;
+    }
+
+    .card {
+        background: rgba(30, 30, 30, 0.85);
+        border-radius: 12px;
+        padding: 20px;
+        border: 1px solid #444;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        margin-bottom: 20px;
+    }
+
+    .book-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px;
+    }
+
+    .book-card {
+        background: rgba(40, 40, 40, 0.9);
+        border-radius: 12px;
+        padding: 16px;
+        border: 1px solid #555;
+        transition: 0.3s;
+    }
+
+    .book-card:hover {
+        border-color: #4da3ff;
+        box-shadow: 0 4px 15px rgba(77, 163, 255, 0.3);
+    }
+
+    .book-title {
+        font-size: 18px;
+        font-weight: 600;
+        color: #4da3ff;
+        margin: 0 0 8px 0;
+    }
+
+    .book-author {
+        color: #aaa;
+        font-size: 14px;
+        margin: 0 0 8px 0;
+    }
+
+    .book-info {
+        font-size: 13px;
+        color: #ccc;
+        margin: 4px 0;
+    }
+
+    .book-actions {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+        flex-wrap: wrap;
+    }
+
+    .form-group {
+        margin-bottom: 16px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 6px;
+        color: #ccc;
+        font-weight: 500;
+    }
+
+    .form-group input, .form-group textarea {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #555;
+        background: rgba(50, 50, 50, 0.8);
+        color: #fff;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .form-group textarea {
+        resize: vertical;
+        min-height: 80px;
+    }
+
+    .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        z-index: 1000;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .modal.active {
+        display: flex;
+    }
+
+    .modal-content {
+        background: rgba(30, 30, 30, 0.95);
+        border-radius: 12px;
+        padding: 24px;
+        max-width: 600px;
+        width: 90%;
+        max-height: 80vh;
+        overflow-y: auto;
+        border: 1px solid #444;
+    }
+
+    .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .modal-header h2 {
+        margin: 0;
+        color: #4da3ff;
+    }
+
+    .close-btn {
+        background: none;
+        border: none;
+        color: #aaa;
+        font-size: 24px;
+        cursor: pointer;
+        padding: 0;
+        width: 30px;
+        height: 30px;
+    }
+
+    .close-btn:hover {
+        color: #fff;
+    }
+
+    .comment-section {
+        margin-top: 16px;
+        padding-top: 16px;
+        border-top: 1px solid #555;
+    }
+
+    .comment {
+        background: rgba(50, 50, 50, 0.6);
+        padding: 12px;
+        border-radius: 8px;
+        margin-bottom: 12px;
+    }
+
+    .comment-author {
+        font-weight: 600;
+        color: #4da3ff;
+        font-size: 14px;
+    }
+
+    .comment-text {
+        color: #ccc;
+        font-size: 14px;
+        margin-top: 4px;
+    }
+
+    .comment-date {
+        color: #888;
+        font-size: 12px;
+        margin-top: 4px;
+    }
+
+    .status-badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .status-available {
+        background: #27ae60;
+        color: white;
+    }
+
+    .status-borrowed {
+        background: #e67e22;
+        color: white;
+    }
+
+    .status-unavailable {
+        background: #e74c3c;
+        color: white;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    table th, table td {
+        padding: 12px;
+        text-align: left;
+        border-bottom: 1px solid #444;
+    }
+
+    table th {
+        background: rgba(77, 163, 255, 0.2);
+        color: #4da3ff;
+        font-weight: 600;
+    }
+
+    table tr:hover {
+        background: rgba(77, 163, 255, 0.1);
+    }
+</style>
+</head>
+<body>
+
+<div class="header">
+    <h1>📚 Marikina Library System</h1>
+    <div class="user-info">
+        <span id="userName">User</span>
+        <span class="badge" id="userRole">Student</span>
+        <button class="btn btn-secondary" onclick="logout()">Logout</button>
+    </div>
+</div>
+
+<div class="container">
+    <div class="nav-tabs">
+        <button class="nav-tab active" onclick="switchTab('books')">Browse Books</button>
+        <button class="nav-tab" onclick="switchTab('mybooks')" id="myBooksTab">My Books</button>
+        <button class="nav-tab hidden" onclick="switchTab('manage')" id="manageTab">Manage Books</button>
+        <button class="nav-tab hidden" onclick="switchTab('transactions')" id="transactionsTab">Transactions</button>
+    </div>
+
+    <!-- Browse Books Tab -->
+    <div id="books" class="tab-content active">
+        <div class="card">
+            <h2 style="margin-top:0;color:#4da3ff;">Available Books</h2>
+            <div class="book-grid" id="bookGrid"></div>
+        </div>
+    </div>
+
+    <!-- My Books Tab (Student) -->
+    <div id="mybooks" class="tab-content">
+        <div class="card">
+            <h2 style="margin-top:0;color:#4da3ff;">My Borrowed Books</h2>
+            <div class="book-grid" id="myBooksGrid"></div>
+        </div>
+    </div>
+
+    <!-- Manage Books Tab (Librarian) -->
+    <div id="manage" class="tab-content">
+        <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+                <h2 style="margin:0;color:#4da3ff;">Manage Books</h2>
+                <button class="btn" onclick="openAddBookModal()">+ Add New Book</button>
+            </div>
+            <div class="book-grid" id="manageBookGrid"></div>
+        </div>
+    </div>
+
+    <!-- Transactions Tab (Librarian) -->
+    <div id="transactions" class="tab-content">
+        <div class="card">
+            <h2 style="margin-top:0;color:#4da3ff;">All Transactions</h2>
+            <table id="transactionsTable">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>User</th>
+                        <th>Book</th>
+                        <th>Action</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="transactionsBody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Add/Edit Book Modal -->
+<div id="bookModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 id="modalTitle">Add New Book</h2>
+            <button class="close-btn" onclick="closeBookModal()">&times;</button>
+        </div>
+        <form id="bookForm">
+            <input type="hidden" id="bookId">
+            <div class="form-group">
+                <label>Title *</label>
+                <input type="text" id="bookTitle" required>
+            </div>
+            <div class="form-group">
+                <label>Author *</label>
+                <input type="text" id="bookAuthor" required>
+            </div>
+            <div class="form-group">
+                <label>ISBN *</label>
+                <input type="text" id="bookISBN" required>
+            </div>
+            <div class="form-group">
+                <label>Quantity *</label>
+                <input type="number" id="bookQuantity" min="1" required>
+            </div>
+            <div style="display:flex;gap:8px;justify-content:flex-end;">
+                <button type="button" class="btn btn-secondary" onclick="closeBookModal()">Cancel</button>
+                <button type="submit" class="btn">Save Book</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Book Details Modal -->
+<div id="detailsModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 id="detailsTitle">Book Details</h2>
+            <button class="close-btn" onclick="closeDetailsModal()">&times;</button>
+        </div>
+        <div id="detailsContent"></div>
+    </div>
+</div>
+
+<script>
+// Session check
+const currentUser = sessionStorage.getItem('currentUser');
+const userRole = sessionStorage.getItem('userRole');
+const userName = sessionStorage.getItem('userName');
+
+if (!currentUser || !userRole) {
+    window.location.href = 'index.html';
+}
+
+document.getElementById('userName').textContent = userName;
+document.getElementById('userRole').textContent = userRole.charAt(0).toUpperCase() + userRole.slice(1);
+
+// Show/hide tabs based on role
+if (userRole === 'librarian') {
+    document.getElementById('manageTab').classList.remove('hidden');
+    document.getElementById('transactionsTab').classList.remove('hidden');
+    document.getElementById('myBooksTab').classList.add('hidden');
+}
+
+// Initialize sample books if not exists
+function initializeBooks() {
+    if (!localStorage.getItem('library_books')) {
+        const sampleBooks = [
+            {
+                id: '1',
+                title: 'To Kill a Mockingbird',
+                author: 'Harper Lee',
+                isbn: '978-0-06-112008-4',
+                quantity: 5,
+                available: 5,
+                comments: []
+            },
+            {
+                id: '2',
+                title: '1984',
+                author: 'George Orwell',
+                isbn: '978-0-452-28423-4',
+                quantity: 3,
+                available: 3,
+                comments: []
+            },
+            {
+                id: '3',
+                title: 'The Great Gatsby',
+                author: 'F. Scott Fitzgerald',
+                isbn: '978-0-7432-7356-5',
+                quantity: 4,
+                available: 4,
+                comments: []
+            },
+            {
+                id: '4',
+                title: 'Pride and Prejudice',
+                author: 'Jane Austen',
+                isbn: '978-0-14-143951-8',
+                quantity: 6,
+                available: 6,
+                comments: []
+            },
+            {
+                id: '5',
+                title: 'The Catcher in the Rye',
+                author: 'J.D. Salinger',
+                isbn: '978-0-316-76948-0',
+                quantity: 3,
+                available: 3,
+                comments: []
+            }
+        ];
+        localStorage.setItem('library_books', JSON.stringify(sampleBooks));
+    }
+
+    if (!localStorage.getItem('library_transactions')) {
+        localStorage.setItem('library_transactions', JSON.stringify([]));
+    }
+}
+
+initializeBooks();
+
+// Tab switching
+function switchTab(tabName) {
+    document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(tab => tab.classList.remove('active'));
+    
+    document.getElementById(tabName).classList.add('active');
+    event.target.classList.add('active');
+
+    if (tabName === 'books') loadBooks();
+    if (tabName === 'mybooks') loadMyBooks();
+    if (tabName === 'manage') loadManageBooks();
+    if (tabName === 'transactions') loadTransactions();
+}
+
+// Load books for browsing
+function loadBooks() {
+    const books = JSON.parse(localStorage.getItem('library_books') || '[]');
+    const grid = document.getElementById('bookGrid');
+    
+    if (books.length === 0) {
+        grid.innerHTML = '<p style="color:#aaa;">No books available.</p>';
+        return;
+    }
+
+    grid.innerHTML = books.map(book => `
+        <div class="book-card">
+            <h3 class="book-title">${book.title}</h3>
+            <p class="book-author">by ${book.author}</p>
+            <p class="book-info">ISBN: ${book.isbn}</p>
+            <p class="book-info">Available: ${book.available} / ${book.quantity}</p>
+            <span class="status-badge ${book.available > 0 ? 'status-available' : 'status-unavailable'}">
+                ${book.available > 0 ? 'Available' : 'Out of Stock'}
+            </span>
+            <div class="book-actions">
+                ${userRole === 'student' && book.available > 0 ? 
+                    `<button class="btn btn-success" onclick="borrowBook('${book.id}')">Borrow</button>` : ''}
+                <button class="btn" onclick="viewBookDetails('${book.id}')">View Details</button>
+            </div>
+        </div>
+    `).join('');
+}
+
+// Load student's borrowed books
+function loadMyBooks() {
+    const user = JSON.parse(localStorage.getItem(currentUser));
+    const books = JSON.parse(localStorage.getItem('library_books') || '[]');
+    const borrowedBooks = user.borrowedBooks || [];
+    
+    const grid = document.getElementById('myBooksGrid');
+    
+    if (borrowedBooks.length === 0) {
+        grid.innerHTML = '<p style="color:#aaa;">You have not borrowed any books yet.</p>';
+        return;
+    }
+
+    const borrowedBooksData = borrowedBooks.map(bookId => 
+        books.find(b => b.id === bookId)
+    ).filter(b => b);
+
+    grid.innerHTML = borrowedBooksData.map(book => `
+        <div class="book-card">
+            <h3 class="book-title">${book.title}</h3>
+            <p class="book-author">by ${book.author}</p>
+            <p class="book-info">ISBN: ${book.isbn}</p>
+            <span class="status-badge status-borrowed">Borrowed</span>
+            <div class="book-actions">
+                <button class="btn btn-danger" onclick="returnBook('${book.id}')">Return</button>
+                <button class="btn" onclick="viewBookDetails('${book.id}')">View Details</button>
+            </div>
+        </div>
+    `).join('');
+}
+
+// Load books for librarian management
+function loadManageBooks() {
+    const books = JSON.parse(localStorage.getItem('library_books') || '[]');
+    const grid = document.getElementById('manageBookGrid');
+    
+    if (books.length === 0) {
+        grid.innerHTML = '<p style="color:#aaa;">No books in the library.</p>';
+        return;
+    }
+
+    grid.innerHTML = books.map(book => `
+        <div class="book-card">
+            <h3 class="book-title">${book.title}</h3>
+            <p class="book-author">by ${book.author}</p>
+            <p class="book-info">ISBN: ${book.isbn}</p>
+            <p class="book-info">Available: ${book.available} / ${book.quantity}</p>
+            <div class="book-actions">
+                <button class="btn" onclick="editBook('${book.id}')">Edit</button>
+                <button class="btn btn-danger" onclick="deleteBook('${book.id}')">Delete</button>
+                <button class="btn" onclick="viewBookDetails('${book.id}')">Details</button>
+            </div>
+        </div>
+    `).join('');
+}
+
+// Load transactions
+function loadTransactions() {
+    const transactions = JSON.parse(localStorage.getItem('library_transactions') || '[]');
+    const books = JSON.parse(localStorage.getItem('library_books') || '[]');
+    const tbody = document.getElementById('transactionsBody');
+    
+    if (transactions.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#aaa;">No transactions yet.</td></tr>';
+        return;
+    }
+
+    tbody.innerHTML = transactions.reverse().map(t => {
+        const book = books.find(b => b.id === t.bookId);
+        return `
+            <tr>
+                <td>${new Date(t.date).toLocaleString()}</td>
+                <td>${t.username}</td>
+                <td>${book ? book.title : 'Unknown'}</td>
+                <td>${t.type}</td>
+                <td><span class="status-badge ${t.type === 'borrow' ? 'status-borrowed' : 'status-available'}">${t.type}</span></td>
+            </tr>
+        `;
+    }).join('');
+}
+
+// Borrow book
+function borrowBook(bookId) {
+    const books = JSON.parse(localStorage.getItem('library_books'));
+    const book = books.find(b => b.id === bookId);
+    const user = JSON.parse(localStorage.getItem(currentUser));
+
+    if (!book || book.available <= 0) {
+        alert('This book is not available.');
+        return;
+    }
+
+    if (user.borrowedBooks && user.borrowedBooks.includes(bookId)) {
+        alert('You have already borrowed this book.');
+        return;
+    }
+
+    book.available--;
+    if (!user.borrowedBooks) user.borrowedBooks = [];
+    user.borrowedBooks.push(bookId);
+
+    localStorage.setItem('library_books', JSON.stringify(books));
+    localStorage.setItem(currentUser, JSON.stringify(user));
+
+    // Add transaction
+    const transactions = JSON.parse(localStorage.getItem('library_transactions') || '[]');
+    transactions.push({
+        id: Date.now().toString(),
+        username: currentUser,
+        bookId: bookId,
+        type: 'borrow',
+        date: new Date().toISOString()
+    });
+    localStorage.setItem('library_transactions', JSON.stringify(transactions));
+
+    alert('Book borrowed successfully!');
+    loadBooks();
+}
+
+// Return book
+function returnBook(bookId) {
+    const books = JSON.parse(localStorage.getItem('library_books'));
+    const book = books.find(b => b.id === bookId);
+    const user = JSON.parse(localStorage.getItem(currentUser));
+
+    if (!user.borrowedBooks || !user.borrowedBooks.includes(bookId)) {
+        alert('You have not borrowed this book.');
+        return;
+    }
+
+    book.available++;
+    user.borrowedBooks = user.borrowedBooks.filter(id => id !== bookId);
+
+    localStorage.setItem('library_books', JSON.stringify(books));
+    localStorage.setItem(currentUser, JSON.stringify(user));
+
+    // Add transaction
+    const transactions = JSON.parse(localStorage.getItem('library_transactions') || '[]');
+    transactions.push({
+        id: Date.now().toString(),
+        username: currentUser,
+        bookId: bookId,
+        type: 'return',
+        date: new Date().toISOString()
+    });
+    localStorage.setItem('library_transactions', JSON.stringify(transactions));
+
+    alert('Book returned successfully!');
+    loadMyBooks();
+}
+
+// View book details
+function viewBookDetails(bookId) {
+    const books = JSON.parse(localStorage.getItem('library_books'));
+    const book = books.find(b => b.id === bookId);
+    
+    if (!book) return;
+
+    const user = JSON.parse(localStorage.getItem(currentUser));
+    const hasBorrowed = user.borrowedBooks && user.borrowedBooks.includes(bookId);
+
+    let content = `
+        <div class="book-info" style="margin-bottom:16px;">
+            <h3 style="color:#4da3ff;margin-top:0;">${book.title}</h3>
+            <p><strong>Author:</strong> ${book.author}</p>
+            <p><strong>ISBN:</strong> ${book.isbn}</p>
+            <p><strong>Total Copies:</strong> ${book.quantity}</p>
+            <p><strong>Available:</strong> ${book.available}</p>
+        </div>
+    `;
+
+    // Comments section
+    content += `<div class="comment-section">
+        <h4 style="color:#4da3ff;margin-top:0;">Comments</h4>`;
+
+    if (book.comments && book.comments.length > 0) {
+        content += book.comments.map(c => `
+            <div class="comment">
+                <div class="comment-author">${c.author}</div>
+                <div class="comment-text">${c.text}</div>
+                <div class="comment-date">${new Date(c.date).toLocaleString()}</div>
+            </div>
+        `).join('');
+    } else {
+        content += '<p style="color:#aaa;">No comments yet.</p>';
+    }
+
+    // Add comment form for students who borrowed the book
+    if (userRole === 'student' && hasBorrowed) {
+        content += `
+            <div style="margin-top:16px;">
+                <textarea id="commentText" placeholder="Write a comment..." style="width:100%;padding:10px;border-radius:8px;border:1px solid #555;background:rgba(50,50,50,0.8);color:#fff;font-family:'Poppins',sans-serif;"></textarea>
+                <button class="btn" style="margin-top:8px;" onclick="addComment('${bookId}')">Add Comment</button>
+            </div>
+        `;
+    }
+
+    content += '</div>';
+
+    document.getElementById('detailsContent').innerHTML = content;
+    document.getElementById('detailsModal').classList.add('active');
+}
+
+// Add comment
+function addComment(bookId) {
+    const commentText = document.getElementById('commentText').value.trim();
+    
+    if (!commentText) {
+        alert('Please write a comment.');
+        return;
+    }
+
+    const books = JSON.parse(localStorage.getItem('library_books'));
+    const book = books.find(b => b.id === bookId);
+
+    if (!book.comments) book.comments = [];
+
+    book.comments.push({
+        author: userName,
+        text: commentText,
+        date: new Date().toISOString()
+    });
+
+    localStorage.setItem('library_books', JSON.stringify(books));
+    alert('Comment added successfully!');
+    closeDetailsModal();
+}
+
+// Librarian functions
+function openAddBookModal() {
+    document.getElementById('modalTitle').textContent = 'Add New Book';
+    document.getElementById('bookForm').reset();
+    document.getElementById('bookId').value = '';
+    document.getElementById('bookModal').classList.add('active');
+}
+
+function editBook(bookId) {
+    const books = JSON.parse(localStorage.getItem('library_books'));
+    const book = books.find(b => b.id === bookId);
+    
+    if (!book) return;
+
+    document.getElementById('modalTitle').textContent = 'Edit Book';
+    document.getElementById('bookId').value = book.id;
+    document.getElementById('bookTitle').value = book.title;
+    document.getElementById('bookAuthor').value = book.author;
+    document.getElementById('bookISBN').value = book.isbn;
+    document.getElementById('bookQuantity').value = book.quantity;
+    document.getElementById('bookModal').classList.add('active');
+}
+
+function deleteBook(bookId) {
+    if (!confirm('Are you sure you want to delete this book?')) return;
+
+    let books = JSON.parse(localStorage.getItem('library_books'));
+    books = books.filter(b => b.id !== bookId);
+    localStorage.setItem('library_books', JSON.stringify(books));
+    
+    alert('Book deleted successfully!');
+    loadManageBooks();
+}
+
+// Book form submission
+document.getElementById('bookForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    
+    const books = JSON.parse(localStorage.getItem('library_books'));
+    const bookId = document.getElementById('bookId').value;
+    const title = document.getElementById('bookTitle').value.trim();
+    const author = document.getElementById('bookAuthor').value.trim();
+    const isbn = document.getElementById('bookISBN').value.trim();
+    const quantity = parseInt(document.getElementById('bookQuantity').value);
+
+    if (bookId) {
+        // Edit existing book
+        const book = books.find(b => b.id === bookId);
+        const diff = quantity - book.quantity;
+        book.title = title;
+        book.author = author;
+        book.isbn = isbn;
+        book.quantity = quantity;
+        book.available += diff;
+    } else {
+        // Add new book
+        books.push({
+            id: Date.now().toString(),
+            title,
+            author,
+            isbn,
+            quantity,
+            available: quantity,
+            comments: []
+        });
+    }
+
+    localStorage.setItem('library_books', JSON.stringify(books));
+    alert('Book saved successfully!');
+    closeBookModal();
+    loadManageBooks();
+});
+
+function closeBookModal() {
+    document.getElementById('bookModal').classList.remove('active');
+}
+
+function closeDetailsModal() {
+    document.getElementById('detailsModal').classList.remove('active');
+}
+
+function logout() {
+    sessionStorage.clear();
+    window.location.href = 'index.html';
+}
+
+// Initial load
+loadBooks();
+</script>
+
+</body>
+</html>
