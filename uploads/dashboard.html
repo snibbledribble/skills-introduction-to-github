@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Marikina Library System — Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --accent-cyan:#00ffff;
+  --accent-blue:#009dff;
+  --card-bg:rgba(255,255,255,0.15);
+  --sidebar-bg:rgba(20,20,30,0.6);
+  --text-light:#e6f1ff;
+  --text-dark:#0f172a;
+}
+body{
+  font-family:'Poppins',sans-serif;
+  margin:0;
+  color:var(--text-light);
+  background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+  background-attachment:fixed;
+  min-height:100vh;
+}
+.app{
+  display:flex;
+  min-height:100vh;
+  backdrop-filter:blur(10px);
+}
+
+/* Sidebar */
+.sidebar{
+  width:250px;
+  padding:22px;
+  position:fixed;
+  top:20px;bottom:20px;left:20px;
+  border-radius:16px;
+  background:var(--sidebar-bg);
+  box-shadow:0 0 30px rgba(0,255,255,0.15);
+  border:1px solid rgba(255,255,255,0.15);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.brand{
+  font-weight:700;
+  color:var(--accent-cyan);
+  font-size:20px;
+  letter-spacing:0.5px;
+  text-shadow:0 0 10px var(--accent-cyan);
+}
+nav{
+  margin-top:20px;
+}
+.side-link{
+  display:block;
+  padding:10px 14px;
+  margin-top:10px;
+  text-decoration:none;
+  color:var(--text-light);
+  border-radius:10px;
+  font-weight:500;
+  transition:0.3s ease;
+}
+.side-link:hover{
+  background:rgba(0,255,255,0.15);
+  box-shadow:0 0 10px var(--accent-cyan);
+  transform:translateX(4px);
+}
+.logout{
+  margin-top:auto;
+  background:rgba(255,255,255,0.05);
+  padding:10px;
+  text-align:center;
+  border-radius:10px;
+  color:#ff6666;
+  transition:0.3s;
+}
+.logout:hover{
+  background:rgba(255,0,0,0.1);
+  box-shadow:0 0 10px #ff5555;
+}
+
+/* Main */
+.main{
+  margin-left:300px;
+  padding:28px;
+  width:calc(100% - 300px);
+}
+
+/* Intro Banner */
+.intro{
+  background:url('5169a7d3-063d-44b2-8ee6-ce35e3531f0a.png') center/cover no-repeat;
+  color:white;
+  padding:60px 32px;
+  border-radius:20px;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 0 20px rgba(0,255,255,0.2);
+}
+.intro::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+  backdrop-filter:blur(6px);
+  border-radius:20px;
+}
+.intro *{position:relative;z-index:1;}
+.intro h1{margin:0;font-size:30px;font-weight:700;text-shadow:0 0 10px var(--accent-cyan);}
+.intro p{font-size:16px;max-width:700px;}
+
+/* Cards */
+.card{
+  background:var(--card-bg);
+  border-radius:14px;
+  padding:20px;
+  box-shadow:0 0 25px rgba(0,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.15);
+  backdrop-filter:blur(8px);
+  margin-top:20px;
+  color:white;
+}
+.card h3{margin-top:0;color:var(--accent-cyan);text-shadow:0 0 6px var(--accent-blue);}
+
+/* Tables */
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:10px;
+}
+th,td{
+  padding:10px;
+  border-bottom:1px solid rgba(255,255,255,0.1);
+  color:var(--text-light);
+}
+th{background:rgba(255,255,255,0.05);text-align:left;}
+
+/* Buttons */
+.btn{
+  background:linear-gradient(135deg,var(--accent-blue),var(--accent-cyan));
+  border:none;
+  border-radius:10px;
+  padding:8px 14px;
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s;
+  box-shadow:0 0 8px rgba(0,255,255,0.3);
+}
+.btn:hover{
+  box-shadow:0 0 20px rgba(0,255,255,0.6);
+  transform:scale(1.05);
+}
+.btn.ghost{
+  background:transparent;
+  color:var(--text-light);
+  border:1px solid rgba(255,255,255,0.3);
+}
+.action-btn{
+  border:none;
+  border-radius:8px;
+  padding:6px 10px;
+  font-weight:600;
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
+}
+.action-btn.borrow{background:linear-gradient(135deg,#00ff9d,#00cc66);}
+.action-btn.cancel{background:linear-gradient(135deg,#ff4d4d,#ff9966);}
+.action-btn:hover{filter:brightness(1.2);transform:scale(1.05);}
+.input-mini{
+  padding:6px;
+  border-radius:6px;
+  border:1px solid rgba(255,255,255,0.2);
+  background:rgba(255,255,255,0.1);
+  color:var(--text-light);
+  margin-right:6px;
+}
+
+/* Comments */
+.comment{
+  background:rgba(255,255,255,0.1);
+  border-left:4px solid var(--accent-cyan);
+  padding:10px;
+  margin-top:8px;
+  border-radius:10px;
+  box-shadow:0 0 10px rgba(0,255,255,0.2);
+}
+.book-card img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+  border-radius:10px;
+}
+#topChoicesGrid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+  gap:14px;
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div>
+      <div class="brand">Marikina<br>Library<br>System</div>
+      <nav>
+        <a href="#intro" class="side-link">Introduction</a>
+        <a href="#dashboard" class="side-link">Dashboard</a>
+        <a href="#books" class="side-link">Books</a>
+        <a href="#topChoices" class="side-link">Top Choices</a>
+        <a href="#faq" class="side-link">FAQ</a>
+        <a href="#settings" class="side-link">Settings</a>
+      </nav>
+    </div>
+    <a href="login.html" class="logout">Logout</a>
+  </aside>
+
+  <main class="main">
+    <section id="intro" class="intro">
+      <h1>Welcome to the Marikina Library System</h1>
+      <p>Explore, learn, and grow — manage your reading journey with ease inside our digital library experience.</p>
+    </section>
+
+    <div class="card">
+      <div class="welcome">Welcome, <span id="displayName">User</span> (<span id="displayRole">Student</span>)</div>
+    </div>
+
+    <section id="dashboard" class="card">
+      <h3>Borrowed Books</h3>
+      <table>
+        <thead><tr><th>ID</th><th>Title</th><th>Author</th><th>Due Date</th><th>Borrower</th><th>Action</th></tr></thead>
+        <tbody id="borrowedList"></tbody>
+      </table>
+    </section>
+
+    <section id="books" class="card">
+      <h3>Books</h3>
+      <div style="margin-bottom:10px;" id="addBookArea">
+        <input id="newTitle" class="input-mini" placeholder="Title">
+        <input id="newAuthor" class="input-mini" placeholder="Author">
+        <input id="newYear" class="input-mini" type="number" placeholder="Year">
+        <input id="newImg" class="input-mini" placeholder="Image URL (optional)">
+        <button class="btn" id="addBookBtn">Add Book</button>
+      </div>
+      <table>
+        <thead><tr><th>ID</th><th>Title</th><th>Author</th><th>Year</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="booksList"></tbody>
+      </table>
+    </section>
+
+    <section id="topChoices" class="card">
+      <h3>Top Choices</h3>
+      <div id="topChoicesGrid"></div>
+    </section>
+
+    <section id="faq" class="card">
+      <h3>FAQ & Comments</h3>
+      <textarea id="faqInput" style="width:100%;height:80px;border-radius:6px;padding:8px;background:rgba(255,255,255,0.1);color:white;"></textarea>
+      <button class="btn" id="addCommentBtn" style="margin-top:8px;">Add Comment</button>
+      <div id="faqComments"></div>
+    </section>
+
+    <section id="settings" class="card">
+      <h3>Settings</h3>
+      <button class="btn ghost" id="clearComments">Clear Comments</button>
+      <button class="btn ghost" id="clearBorrowed">Clear Borrowed Books</button>
+      <button class="btn" id="clearAll">Clear All Data</button>
+    </section>
+  </main>
+</div>
+
+<script>
+// ✅ check login user
+const session = localStorage.getItem('lib_user_demo_v1');
+if(!session){
+  alert("Please log in first!");
+  window.location.href = "login.html";
+}
+const demoUser = JSON.parse(session);
+document.getElementById("displayName").textContent = demoUser.name;
+document.getElementById("displayRole").textContent = demoUser.role;
+
+// hide add/remove buttons for students
+if (demoUser.role !== "librarian") {
+  document.getElementById("addBookArea").style.display = "none";
+}
+
+const KEY_BORROWED='lib_borrowedBooks_v1',KEY_COMMENTS='lib_faqComments_v1',KEY_BOOKS='lib_books_v1';
+let books=JSON.parse(localStorage.getItem(KEY_BOOKS))||[
+  {id:1,title:"To Kill a Mockingbird",author:"Harper Lee",year:1960,img:"https://covers.openlibrary.org/b/id/8225261-L.jpg"},
+  {id:2,title:"1984",author:"George Orwell",year:1949,img:"https://covers.openlibrary.org/b/id/7222246-L.jpg"},
+  {id:3,title:"The Great Gatsby",author:"F. Scott Fitzgerald",year:1925,img:"https://covers.openlibrary.org/b/id/7352160-L.jpg"},
+  {id:4,title:"Pride and Prejudice",author:"Jane Austen",year:1813,img:"https://covers.openlibrary.org/b/id/8091016-L.jpg"},
+  {id:5,title:"The Hobbit",author:"J.R.R. Tolkien",year:1937,img:"https://covers.openlibrary.org/b/id/6979861-L.jpg"},
+  {id:6,title:"The Alchemist",author:"Paulo Coelho",year:1988,img:"https://covers.openlibrary.org/b/id/8235295-L.jpg"}
+];
+let borrowedBooks=JSON.parse(localStorage.getItem(KEY_BORROWED))||[];
+let comments=JSON.parse(localStorage.getItem(KEY_COMMENTS))||[];
+
+function saveBooks(){localStorage.setItem(KEY_BOOKS,JSON.stringify(books));}
+function saveBorrowed(){localStorage.setItem(KEY_BORROWED,JSON.stringify(borrowedBooks));}
+function saveComments(){localStorage.setItem(KEY_COMMENTS,JSON.stringify(comments));}
+
+function renderBooks(){
+  const tbody=document.getElementById('booksList');
+  tbody.innerHTML='';
+  books.forEach(b=>{
+    const borrowed=borrowedBooks.find(x=>x.id===b.id);
+    const status=borrowed?'Borrowed':'Available';
+    let actionBtns='';
+    if(demoUser.role==='librarian'){
+      actionBtns = `
+        ${borrowed?`<button class="action-btn cancel" onclick="returnBook(${b.id})">Return</button>`:`<button class="action-btn borrow" onclick="borrowBook(${b.id})">Borrow</button>`}
+        <button class="action-btn cancel" style="background:#555;" onclick="removeBook(${b.id})">Remove</button>`;
+    }else{
+      actionBtns = borrowed?
+        `<button class="action-btn cancel" onclick="returnBook(${b.id})">Return</button>`:
+        `<button class="action-btn borrow" onclick="borrowBook(${b.id})">Borrow</button>`;
+    }
+    tbody.innerHTML+=`<tr><td>${b.id}</td><td>${b.title}</td><td>${b.author}</td><td>${b.year}</td><td>${status}</td><td>${actionBtns}</td></tr>`;
+  });
+}
+
+function renderBorrowed(){
+  const tbody=document.getElementById('borrowedList');
+  tbody.innerHTML='';
+  if(!borrowedBooks.length){tbody.innerHTML='<tr><td colspan="6" style="text-align:center;">No borrowed books</td></tr>';return;}
+  borrowedBooks.forEach(b=>{
+    tbody.innerHTML+=`<tr><td>${b.id}</td><td>${b.title}</td><td>${b.author}</td><td><input type="date" value="${b.dueDate||''}" onchange="updateDueDate(${b.id},this.value)" style="background:transparent;color:white;border:1px solid rgba(255,255,255,0.3);border-radius:6px;padding:4px;"></td><td>${b.borrower}</td><td><button class="action-btn cancel" onclick="returnBook(${b.id})">Return</button></td></tr>`;
+  });
+}
+
+function borrowBook(id){
+  if(borrowedBooks.find(b=>b.id===id)){alert('Already borrowed');return;}
+  const book=books.find(b=>b.id===id);if(!book)return;
+  borrowedBooks.push({...book,borrower:demoUser.name,dueDate:''});
+  saveBorrowed();renderAll();
+}
+function returnBook(id){borrowedBooks=borrowedBooks.filter(b=>b.id!==id);saveBorrowed();renderAll();}
+function removeBook(id){
+  if(demoUser.role!=='librarian'){alert('Only librarians can remove books');return;}
+  if(confirm('Remove this book?')){books=books.filter(b=>b.id!==id);saveBooks();renderBooks();}
+}
+function updateDueDate(id,val){const book=borrowedBooks.find(b=>b.id===id);if(book){book.dueDate=val;saveBorrowed();}}
+
+function renderTopChoices(){
+  const grid=document.getElementById('topChoicesGrid');
+  grid.innerHTML='';
+  borrowedBooks.forEach(b=>{
+    grid.innerHTML+=`<div class='book-card'><img src='${b.img}'><h4>${b.title}</h4><p>${b.author}</p></div>`;
+  });
+}
+function renderComments(){
+  const c=document.getElementById('faqComments');
+  c.innerHTML='';
+  if(!comments.length){c.innerHTML='<p>No comments yet</p>';return;}
+  comments.forEach(m=>{
+    c.innerHTML+=`<div class='comment'><strong>${m.user}</strong> <small>${m.time}</small><div>${m.text}</div></div>`;
+  });
+}
+function renderAll(){renderBooks();renderBorrowed();renderTopChoices();renderComments();}
+
+document.getElementById('addBookBtn').addEventListener('click',()=>{
+  if(demoUser.role!=='librarian'){alert('Only librarians can add books');return;}
+  const title=newTitle.value.trim(),author=newAuthor.value.trim(),year=newYear.value.trim(),img=newImg.value.trim()||'https://via.placeholder.com/120x180';
+  if(!title||!author||!year){alert('Fill all fields');return;}
+  const id=books.length?books[books.length-1].id+1:1;
+  books.push({id,title,author,year,img});
+  saveBooks();renderBooks();
+  newTitle.value=newAuthor.value=newYear.value=newImg.value='';
+});
+
+document.getElementById('addCommentBtn').addEventListener('click',()=>{
+  const text=document.getElementById('faqInput').value.trim();
+  if(!text){alert('Enter comment');return;}
+  comments.push({user:demoUser.name,time:new Date().toLocaleString(),text});
+  saveComments();document.getElementById('faqInput').value='';renderComments();
+});
+document.getElementById('clearComments').addEventListener('click',()=>{comments=[];saveComments();renderComments();});
+document.getElementById('clearBorrowed').addEventListener('click',()=>{borrowedBooks=[];saveBorrowed();renderBorrowed();});
+document.getElementById('clearAll').addEventListener('click',()=>{comments=[];borrowedBooks=[];books=[];saveComments();saveBorrowed();saveBooks();renderAll();});
+
+renderAll();
+</script>
+</body>
+</html>
